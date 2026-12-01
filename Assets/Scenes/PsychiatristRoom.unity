@@ -922,6 +922,52 @@ MonoBehaviour:
   maxSpeed: 360
   stopBounce: 0.2
   latchAngle: 6
+  openClips:
+  - {fileID: 8300000, guid: eae8ef5cc994a54e35db52c4d49a9aa7, type: 3}
+  - {fileID: 8300000, guid: d60a68b0f82c02197a14e9cf6b4e52b1, type: 3}
+  - {fileID: 8300000, guid: 9cfb712373f049f55a7c446418745c49, type: 3}
+  - {fileID: 8300000, guid: a42c6b44c916e496d8b025e2113e15fb, type: 3}
+  - {fileID: 8300000, guid: 80362b5279ca4fc741d579b45fc63a23, type: 3}
+  - {fileID: 8300000, guid: ca09e5890870d04421d3a43ecb22f463, type: 3}
+  - {fileID: 8300000, guid: 7ae600c210776de887da38185c63a507, type: 3}
+  closeClips:
+  - {fileID: 8300000, guid: 060d421b92a53f59f19b774fbef0d65f, type: 3}
+  - {fileID: 8300000, guid: b0e0e7a5c2c94a9f95ddc6acac5d0812, type: 3}
+  - {fileID: 8300000, guid: 3aba42a180918c0deaf8d25412e57450, type: 3}
+  - {fileID: 8300000, guid: 35ceb5380c2cc870bb72cd4305195b13, type: 3}
+  - {fileID: 8300000, guid: 6b36cb090fc9912813c54d980db3d8a9, type: 3}
+  - {fileID: 8300000, guid: f23629abe3b47a68ca1dd3ef152a169c, type: 3}
+  - {fileID: 8300000, guid: bb58445f69b85c735054cf387c0d7a4c, type: 3}
+  - {fileID: 8300000, guid: 5cbb04ac97eb540cec240e82a6e42a71, type: 3}
+  - {fileID: 8300000, guid: 358439caa524af542499593119bb8c05, type: 3}
+  - {fileID: 8300000, guid: 81dabc6b7f1f79ab208a49619dd53387, type: 3}
+  - {fileID: 8300000, guid: fb1855334aa09b4e4f9f2de556898109, type: 3}
+  - {fileID: 8300000, guid: fa6e9f8f0e53f2f5ca1c21a64a369a9c, type: 3}
+  soundVolume: 0.8
+  fullVolumeCloseSpeed: 180
+  soundPitchJitter: 0.06
+  creakClips:
+  - {fileID: 8300000, guid: acb68c1169309636a1d2c55d14291d19, type: 3}
+  - {fileID: 8300000, guid: 5f17b9b028f2352cc919174fecfeae76, type: 3}
+  - {fileID: 8300000, guid: 230be911aa8a6bcd325eed52b19c5c56, type: 3}
+  - {fileID: 8300000, guid: 9c0e9c2897e36f1b82c6e205ff803e75, type: 3}
+  - {fileID: 8300000, guid: e670f3c7427e2b51833b1fe002b34e12, type: 3}
+  - {fileID: 8300000, guid: b5450afd7550b67bb848c61ec87c3ce3, type: 3}
+  - {fileID: 8300000, guid: ef31560916edd0f735b508354106f71d, type: 3}
+  - {fileID: 8300000, guid: 60fc0373296f29278699fad01d1d88af, type: 3}
+  - {fileID: 8300000, guid: 21a67f8327c44fef6445964e469abe87, type: 3}
+  - {fileID: 8300000, guid: 52a2e7c8230dbf0a7dcbb630d189c553, type: 3}
+  - {fileID: 8300000, guid: f0d65a4edf8214e1c41b0cf2a054316e, type: 3}
+  - {fileID: 8300000, guid: fd07a73959e9115cbe3828722383ae91, type: 3}
+  - {fileID: 8300000, guid: dabc8d5c4fe889e859fc2c468a521ba8, type: 3}
+  - {fileID: 8300000, guid: 5d2805a302404c5091a2448c0d50eef1, type: 3}
+  - {fileID: 8300000, guid: c3fef97f65f03b3d1c7748ac14414c6b, type: 3}
+  - {fileID: 8300000, guid: 9f2dca5783b61e5a87ae6b8e8e25d3cf, type: 3}
+  creakVolume: 0.25
+  minCreakSpeed: 12
+  fullCreakSpeed: 120
+  creakFreeAngle: 8
+  creakGap: {x: 0.05, y: 0.5}
 --- !u!54 &259082632
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2743,6 +2789,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a18c23dfee9ea994d9b8fb432ec4b75a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Seat
+  sitClips:
+  - {fileID: 8300000, guid: 50aa63965e2151af3ef1c4c53432fb3a, type: 3}
+  - {fileID: 8300000, guid: 985d4b718d200ff593d1cc57c8864341, type: 3}
+  - {fileID: 8300000, guid: 0191c80cb63fc29e0f589b386e73b065, type: 3}
+  - {fileID: 8300000, guid: c3e228d803553cb097ce6bbb25aecd64, type: 3}
+  - {fileID: 8300000, guid: a5e94561023dd64bf9cc7d6471f295f3, type: 3}
+  - {fileID: 8300000, guid: 0113fddfdd9c5d301903f3b2e79370ce, type: 3}
+  sitVolume: 0.6
+  pitchJitter: 0.06
 --- !u!114 &566260095
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4410,6 +4465,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a18c23dfee9ea994d9b8fb432ec4b75a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Seat
+  sitClips:
+  - {fileID: 8300000, guid: 50aa63965e2151af3ef1c4c53432fb3a, type: 3}
+  - {fileID: 8300000, guid: 985d4b718d200ff593d1cc57c8864341, type: 3}
+  - {fileID: 8300000, guid: 0191c80cb63fc29e0f589b386e73b065, type: 3}
+  - {fileID: 8300000, guid: c3e228d803553cb097ce6bbb25aecd64, type: 3}
+  - {fileID: 8300000, guid: a5e94561023dd64bf9cc7d6471f295f3, type: 3}
+  - {fileID: 8300000, guid: 0113fddfdd9c5d301903f3b2e79370ce, type: 3}
+  sitVolume: 0.6
+  pitchJitter: 0.06
 --- !u!114 &981418179
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13254,6 +13318,136 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1300000011
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1300000012}
+  - component: {fileID: 1300000013}
+  - component: {fileID: 1300000014}
+  m_Layer: 0
+  m_Name: Sound Effects
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1300000012
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1300000011}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1300000013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1300000011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b93c53d6a37a42a4aeda1a24f0d5d0ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FootstepAudio
+  footstepClips:
+  - {fileID: 8300000, guid: 83e6cf0d282073f7ab21e283fb54b3e4, type: 3}
+  - {fileID: 8300000, guid: 076d858b47167434eb5f5b5870f39e5f, type: 3}
+  - {fileID: 8300000, guid: bcb13a5cc546a5abf6e2cc6b729e1f19, type: 3}
+  - {fileID: 8300000, guid: a663079ec9a3f96960f538b223384cd6, type: 3}
+  - {fileID: 8300000, guid: a6b49ca49b7756c7dae255ddecd7b85e, type: 3}
+  - {fileID: 8300000, guid: d627f77e4c4df8e89f315771bb268cfc, type: 3}
+  - {fileID: 8300000, guid: 1cfa643501c0df36c73b18476be36be8, type: 3}
+  - {fileID: 8300000, guid: b903fb3e5bb5fc9cf6e7188d660a6a7e, type: 3}
+  - {fileID: 8300000, guid: 0c4fbd1e7be7b37a8c5d33348df0cf7a, type: 3}
+  - {fileID: 8300000, guid: aa7160c6e36e8e6780151aba70d3223f, type: 3}
+  - {fileID: 8300000, guid: 61f256bc34dfb60de51b96c6a707f019, type: 3}
+  - {fileID: 8300000, guid: 72c155f545f175722abdd741c2bb1897, type: 3}
+  - {fileID: 8300000, guid: f70c8ac2092be99c33cc36c2e9279bfc, type: 3}
+  - {fileID: 8300000, guid: 45363510af79be8ff74763f2ff5f9175, type: 3}
+  - {fileID: 8300000, guid: eddc9ab90b9e3c3af32da97ef5554fe2, type: 3}
+  - {fileID: 8300000, guid: 655cce946d30b07a99262299b18f8d7d, type: 3}
+  - {fileID: 8300000, guid: 95e29a5ac67923a83cbe76e1889330ba, type: 3}
+  - {fileID: 8300000, guid: c883977d5b1cedddb8003dc4001c00fd, type: 3}
+  - {fileID: 8300000, guid: b64e0eb9c7e2fcc0c0092c7a0fadda30, type: 3}
+  - {fileID: 8300000, guid: 8af29094d77a3769a12e49ee39709cf7, type: 3}
+  - {fileID: 8300000, guid: 014bbee1bda7de5f917e3e03397d7a2c, type: 3}
+  - {fileID: 8300000, guid: 007337a178f6f349e0b314b7b0b25085, type: 3}
+  - {fileID: 8300000, guid: 03dbe6a23501f59cb7ce05d41a3276b9, type: 3}
+  - {fileID: 8300000, guid: 885e922d2a88b62081ee144a031399e0, type: 3}
+  - {fileID: 8300000, guid: 076f83cc3dc57286c236a602538ebfec, type: 3}
+  - {fileID: 8300000, guid: 3039ac9345d181fe9e622d1c982b15d3, type: 3}
+  - {fileID: 8300000, guid: bbb322da58565c7bd2f3a82fe3c9868b, type: 3}
+  - {fileID: 8300000, guid: b95fac0cd157593b8a8babe4a6483f79, type: 3}
+  - {fileID: 8300000, guid: 149afae546859687b563c211e4fa32c4, type: 3}
+  - {fileID: 8300000, guid: 964002fc8a99c8f2c77acfb6f70593e4, type: 3}
+  - {fileID: 8300000, guid: 1c4075f1ca56414d968a289db379bf03, type: 3}
+  - {fileID: 8300000, guid: 5618edd2375dddc70344fef5571f9f57, type: 3}
+  - {fileID: 8300000, guid: cf7c045dc48c8d2abce87f8aeecd6db0, type: 3}
+  - {fileID: 8300000, guid: 80c620203a0d823b9a228484ba35da23, type: 3}
+  volume: 0.25
+  volumeVariation: 0.3
+  pitchJitter: 0.1
+  strideLength: 0.65
+  minWalkSpeed: 0.35
+  speedSmoothing: 6
+  stepsPerTeleport: 2
+  teleportStepInterval: 0.28
+  origin: {fileID: 0}
+  teleportationProvider: {fileID: 0}
+--- !u!114 &1300000014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1300000011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6bfdde27a4efccb851f2ca32ff4320c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropSounds
+  impactClips:
+  - {fileID: 8300000, guid: 9c7a9842580538d27edf1d8690858ece, type: 3}
+  - {fileID: 8300000, guid: af51c0293bee26cc2f5e1bd9cd500883, type: 3}
+  - {fileID: 8300000, guid: b5119da44c65724b94455c60ddfaf4e9, type: 3}
+  - {fileID: 8300000, guid: 3f313694863dac9f8cb0580dbba82f0c, type: 3}
+  - {fileID: 8300000, guid: e846c1a898ca39ae9c64bb47f75bfe5d, type: 3}
+  - {fileID: 8300000, guid: 6d952786c26fe725ad7ac42a7de47ddb, type: 3}
+  - {fileID: 8300000, guid: 6467a0b737edccb0a724e8c0c851ac8e, type: 3}
+  - {fileID: 8300000, guid: 6da1177553baf8ce71877af8bea92209, type: 3}
+  - {fileID: 8300000, guid: 558a890d192bc00792acb7173ea63dc6, type: 3}
+  - {fileID: 8300000, guid: dc0f359857eae502122d433de9bf2898, type: 3}
+  - {fileID: 8300000, guid: ca714950bd9737e5486e48086e02c384, type: 3}
+  - {fileID: 8300000, guid: 9c6ddd6ff63633ce1bd25a67f79a18a2, type: 3}
+  - {fileID: 8300000, guid: 337620ef4803a6b6e4d1017cce15ea91, type: 3}
+  - {fileID: 8300000, guid: fd76fc9ebb3c8d40b222fb5ef2161ac8, type: 3}
+  - {fileID: 8300000, guid: 4515029d97aecfc0030ac8cfefcde741, type: 3}
+  - {fileID: 8300000, guid: 786e688b9988178486990364140cf876, type: 3}
+  - {fileID: 8300000, guid: df51bf9b9a924bc732d08701da4d5760, type: 3}
+  - {fileID: 8300000, guid: 42770fd8a0db44ed881d2ac6a8ed360b, type: 3}
+  - {fileID: 8300000, guid: dc7d75ce02513cc6264959b59e0043be, type: 3}
+  - {fileID: 8300000, guid: 977fd98db9337fac9e46c8b55b564729, type: 3}
+  - {fileID: 8300000, guid: 12f912a414740fb7ed0a78d36b2e0f3f, type: 3}
+  maxVolume: 0.8
+  pitchJitter: 0.1
+  minImpactSpeed: 0.5
+  fullVolumeSpeed: 4
+  cooldown: 0.12
+  startupSilence: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -13264,3 +13458,4 @@ SceneRoots:
   - {fileID: 1611793152}
   - {fileID: 1709957677}
   - {fileID: 1300000003}
+  - {fileID: 1300000012}
