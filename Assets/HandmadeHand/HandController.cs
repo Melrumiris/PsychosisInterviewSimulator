@@ -12,13 +12,6 @@ public class AdvancedHandController : MonoBehaviour
     public InputActionProperty pinkyAction;
     public InputActionProperty flipAction;
 
-    [Header("Keyboard Overrides")]
-    public Key thumbKey = Key.Digit1;
-    public Key indexKey = Key.Digit2;
-    public Key middleKey = Key.Digit3;
-    public Key ringKey = Key.Digit4;
-    public Key pinkyKey = Key.Digit5;
-
     [Header("Palm Orientation")]
     public Key flipKey = Key.P;
     public Vector3 flippedLocalPosition = new Vector3(0f, 0.05f, 0.1f);
@@ -39,7 +32,6 @@ public class AdvancedHandController : MonoBehaviour
     private Vector3 originalLocalPosition;
     private Quaternion originalLocalRotation;
 
-    private bool thumbToggle, indexToggle, middleToggle, ringToggle, pinkyToggle;
     private readonly float threshold = 0.05f;
 
     private float targetThumb, targetIndex, targetMiddle, targetRing, targetPinky;
@@ -130,13 +122,7 @@ public class AdvancedHandController : MonoBehaviour
 
     private void HandleKeyboard()
     {
-        if (Keyboard.current == null) return;
-
-        if (Keyboard.current[thumbKey].wasPressedThisFrame) thumbToggle = !thumbToggle;
-        if (Keyboard.current[indexKey].wasPressedThisFrame) indexToggle = !indexToggle;
-        if (Keyboard.current[middleKey].wasPressedThisFrame) middleToggle = !middleToggle;
-        if (Keyboard.current[ringKey].wasPressedThisFrame) ringToggle = !ringToggle;
-        if (Keyboard.current[pinkyKey].wasPressedThisFrame) pinkyToggle = !pinkyToggle;
+        if (Keyboard.current == null || flipKey == Key.None) return;
 
         if (Keyboard.current[flipKey].wasPressedThisFrame)
         {
@@ -157,17 +143,11 @@ public class AdvancedHandController : MonoBehaviour
         float vrRing = GetSafeVRValue(ringAction);
         float vrPinky = GetSafeVRValue(pinkyAction);
 
-        if (vrThumb > threshold) thumbToggle = false;
-        if (vrIndex > threshold) indexToggle = false;
-        if (vrMiddle > threshold) middleToggle = false;
-        if (vrRing > threshold) ringToggle = false;
-        if (vrPinky > threshold) pinkyToggle = false;
-
-        targetThumb = (vrThumb > threshold) ? vrThumb : (thumbToggle ? 1f : 0f);
-        targetIndex = (vrIndex > threshold) ? vrIndex : (indexToggle ? 1f : 0f);
-        targetMiddle = (vrMiddle > threshold) ? vrMiddle : (middleToggle ? 1f : 0f);
-        targetRing = (vrRing > threshold) ? vrRing : (ringToggle ? 1f : 0f);
-        targetPinky = (vrPinky > threshold) ? vrPinky : (pinkyToggle ? 1f : 0f);
+        targetThumb = vrThumb > threshold ? vrThumb : 0f;
+        targetIndex = vrIndex > threshold ? vrIndex : 0f;
+        targetMiddle = vrMiddle > threshold ? vrMiddle : 0f;
+        targetRing = vrRing > threshold ? vrRing : 0f;
+        targetPinky = vrPinky > threshold ? vrPinky : 0f;
     }
 
     private float GetSafeVRValue(InputActionProperty property)

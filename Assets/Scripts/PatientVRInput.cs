@@ -26,6 +26,15 @@ public class PatientVRInput : MonoBehaviour
     public Btn endButton = Btn.SecondaryBorY;     // B pe mana dreapta
     public float endHoldSeconds = 3f;
 
+#if ENABLE_INPUT_SYSTEM
+    [Header("Taste pentru testare fara casca VR")]
+    [Tooltip("Butoanele de mai sus sunt citite direct de pe controllerele reale, deci nu merg in XR Interaction Simulator. " +
+             "Tastele astea fac acelasi lucru. Tastele F nu sunt folosite de simulator.")]
+    public Key talkKey = Key.F1;   // tine apasat ca sa vorbesti
+    public Key saveKey = Key.F5;   // tine apasat saveHoldSeconds
+    public Key endKey = Key.F8;    // tine apasat endHoldSeconds
+#endif
+
     [Header("Conflicte cu template-ul")]
     [Tooltip("Actiunile Input System al caror nume contine unul din aceste cuvinte sunt dezactivate la pornire (ex: Jump).")]
     public string[] disableActionsNamed = { "Jump" };
@@ -90,16 +99,24 @@ public class PatientVRInput : MonoBehaviour
         return v;
     }
 
+#if ENABLE_INPUT_SYSTEM
+    static bool KeyHeld(Key key) => key != Key.None && Keyboard.current != null && Keyboard.current[key].isPressed;
+#else
+    // Fara Input System nu avem taste de test; campurile lipsesc, deci numele raman doar pentru compilare.
+    const int talkKey = 0, saveKey = 0, endKey = 0;
+    static bool KeyHeld(int key) => false;
+#endif
+
     void Update()
     {
         // push-to-talk
-        bool talk = Pressed(talkHand, talkButton);
+        bool talk = Pressed(talkHand, talkButton) || KeyHeld(talkKey);
         if (talk && !talkPrev) session.BeginTalk();
         if (!talk && talkPrev) session.EndTalk();
         talkPrev = talk;
 
         // salvare sesiune: tinut apasat saveHoldSeconds
-        if (Pressed(saveHand, saveButton))
+        if (Pressed(saveHand, saveButton) || KeyHeld(saveKey))
         {
             saveHeld += Time.unscaledDeltaTime;
             if (saveHeld >= saveHoldSeconds && !saveFired && session.IsIdle)
@@ -111,7 +128,7 @@ public class PatientVRInput : MonoBehaviour
         else { saveHeld = 0; saveFired = false; }
 
         // end of game: tinut apasat endHoldSeconds
-        if (Pressed(endHand, endButton))
+        if (Pressed(endHand, endButton) || KeyHeld(endKey))
         {
             endHeld += Time.unscaledDeltaTime;
             if (endHeld >= endHoldSeconds && !endFired && session.IsIdle)

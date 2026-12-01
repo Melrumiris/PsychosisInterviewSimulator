@@ -110,12 +110,18 @@ Folder: `SFX/Drop/`. Used by `DropSounds` on the **Sound Effects** object. It ap
 | `Drop_BookPlace_01` … `03` | Kenney – RPG Audio (bookPlace1–3) | https://kenney.nl/assets/rpg-audio |
 | `Drop_Leather` | Kenney – RPG Audio (dropLeather) | https://kenney.nl/assets/rpg-audio |
 
-## Pen clicking (3) – kept, not used yet
+## Pen clicking (9)
 
-Folder: `SFX/Pen/`. These are the original downloads, unedited. They aren't wired to anything yet.
+Folder: `SFX/Pen/`. Used by `PenInteraction` on **Pen**. It plays when the player pulls the trigger (XRI's Activate input) of the hand holding the pen.
 
 | File | Source | Link |
 |---|---|---|
-| `PenClick_LexzachGames.mp3` | LexzachGames – Pen Click | https://freesound.org/people/LexzachGames/sounds/431492/ |
-| `PenClick_Jaime1989.mp3` | Jaime1989 – Pen Click1.wav | https://freesound.org/people/Jaime1989/sounds/439264/ |
-| `PenClick_Reitanna.mp3` | Reitanna – pen click.wav (one of a series of 7; the others are IDs 323744–323750) | https://freesound.org/people/Reitanna/sounds/323747/ |
+| `PenClick_LexzachGames` | LexzachGames – Pen Click | https://freesound.org/people/LexzachGames/sounds/431492/ |
+| `PenClick_Jaime1989` | Jaime1989 – Pen Click1.wav | https://freesound.org/people/Jaime1989/sounds/439264/ |
+| `PenClick_Reitanna_1` | Reitanna – pen click.wav | https://freesound.org/people/Reitanna/sounds/323747/ |
+| `PenClick_Reitanna_2` | Reitanna – pen click2.wav | https://freesound.org/people/Reitanna/sounds/323746/ |
+| `PenClick_Reitanna_3` | Reitanna – pen click3.wav | https://freesound.org/people/Reitanna/sounds/323745/ |
+| `PenClick_Reitanna_4` | Reitanna – pen click4.wav | https://freesound.org/people/Reitanna/sounds/323744/ |
+| `PenClick_Reitanna_5` | Reitanna – pen click5.wav | https://freesound.org/people/Reitanna/sounds/323750/ |
+| `PenClick_Reitanna_6` | Reitanna – pen click6.wav | https://freesound.org/people/Reitanna/sounds/323749/ |
+| `PenClick_Reitanna_7` | Reitanna – pen click7.wav | https://freesound.org/people/Reitanna/sounds/323748/ |

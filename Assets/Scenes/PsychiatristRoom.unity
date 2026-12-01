@@ -1466,6 +1466,7 @@ GameObject:
   - component: {fileID: 376338525}
   - component: {fileID: 376338524}
   - component: {fileID: 376338523}
+  - component: {fileID: 376338526}
   m_Layer: 0
   m_Name: Pen
   m_TagString: Untagged
@@ -1489,6 +1490,33 @@ Transform:
   - {fileID: 5026948925935217139}
   m_Father: {fileID: 1968755582}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &376338526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 376338521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2c45eab3e1cc2f6fbbd41e3d9e3f15b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PenInteraction
+  pickupButton: 0
+  clickClips:
+  - {fileID: 8300000, guid: 9a2acf449dcb6eb4851319ea9c2bc869, type: 3}
+  - {fileID: 8300000, guid: 0eff4d0f18245d65f0c6db3eedd025e6, type: 3}
+  - {fileID: 8300000, guid: 40f000c7b51175cf875a537d9a31b37f, type: 3}
+  - {fileID: 8300000, guid: 02a27bac7055456c7d309baf95eaa1ce, type: 3}
+  - {fileID: 8300000, guid: 281da71b80aa3756adcb92fcb10d11e0, type: 3}
+  - {fileID: 8300000, guid: 97a7e83f87b95c9a8033a17c2dbca10b, type: 3}
+  - {fileID: 8300000, guid: 754168690c22567cc8deeb3c8a022cf2, type: 3}
+  - {fileID: 8300000, guid: 0b28ab96a202a4d9fe8ecf4c0f02cd37, type: 3}
+  - {fileID: 8300000, guid: b94c546a1f1f138e50c929a66c9a0c1b, type: 3}
+  clickVolume: 0.5
+  clickPitchJitter: 0.05
+  hapticAmplitude: 0.15
+  hapticDuration: 0.03
 --- !u!114 &376338523
 MonoBehaviour:
   m_ObjectHideFlags: 0
