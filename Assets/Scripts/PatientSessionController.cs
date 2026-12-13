@@ -34,7 +34,7 @@ public class PatientSessionController : MonoBehaviour
         if (!UnityEngine.Android.Permission.HasUserAuthorizedPermission(UnityEngine.Android.Permission.Microphone))
             UnityEngine.Android.Permission.RequestUserPermission(UnityEngine.Android.Permission.Microphone);
 #endif
-        Log($"patient_id={api.patientId}  player_id={api.PlayerId}");
+        Log($"patient_id={api.PatientId}  player_id={api.PlayerId}");
     }
 
     void Update()
@@ -104,6 +104,13 @@ public class PatientSessionController : MonoBehaviour
         Log($"  RTT {rtt:F1}s | trust={reply.clinical_state?.current_trust_level} " +
             $"| disorg={reply.clinical_state?.applied_disorganization_level} " +
             $"| topics=[{string.Join(",", reply.clinical_state?.disclosed_topics ?? new string[0])}]");
+        if (reply.debug != null)
+        {
+            var d = reply.debug;
+            Log($"  [trust] {d.trust_before} -> {reply.clinical_state?.current_trust_level} " +
+                $"(delta {d.trust_delta:+#;-#;0}, progres {d.trust_progress}) \"{d.trust_reason}\" | profil={d.variant} tura={d.turn}");
+            if (d.repetition_flag) Log($"  [!] replica seamana cu una recenta (similaritate {d.repetition_similarity:F2})");
+        }
         if (logNonverbalForLater && reply.nonverbal_behavior != null)
             Log($"  (nonverbal, neaplicat inca) {JsonUtility.ToJson(reply.nonverbal_behavior)}");
 
@@ -208,10 +215,18 @@ public class PatientSessionController : MonoBehaviour
         GUI.Box(r, label);
 
         GUI.enabled = state == State.Idle;
+        // Alegerea pacientului/profilului schimba sesiunea (alt session_id in n8n):
+        // salveaza sau inchide sesiunea curenta INAINTE sa schimbi.
+        api.patientIndex = GUILayout.Toolbar(api.patientIndex, api.PatientLabels);
+        api.withoutPsychosis = GUILayout.Toggle(api.withoutPsychosis, "Profil FARA psihoza (control)");
+        GUILayout.Label($"Activ: {api.PatientLabel}   [{api.PatientId}]");
+
+        GUI.enabled = state == State.Idle && !api.withoutPsychosis;
         GUILayout.BeginHorizontal();
-        GUILayout.Label($"Dezorganizare: {disorganizationLevel}", GUILayout.Width(130));
+        GUILayout.Label(api.withoutPsychosis ? "Dezorganizare: 1 (fix)" : $"Dezorganizare: {disorganizationLevel}", GUILayout.Width(150));
         disorganizationLevel = Mathf.RoundToInt(GUILayout.HorizontalSlider(disorganizationLevel, 1, 5));
         GUILayout.EndHorizontal();
+        GUI.enabled = state == State.Idle;
         if (GUILayout.Button("Încheie sesiunea (salvează în memorie)", GUILayout.Height(35))) SaveSessionToMemory();
         if (GUILayout.Button("End of game (șterge tot)", GUILayout.Height(30))) ResetEverything();
         GUI.enabled = true;
