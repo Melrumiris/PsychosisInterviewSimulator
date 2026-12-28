@@ -1,0 +1,584 @@
+{
+  "name": "Patient_02 - Emily Carter v2",
+  "nodes": [
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2304,
+        128
+      ],
+      "id": "7e4899ea-4d73-4a89-8dcc-4d4368a4599d",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "content": "## Unity da ce zice player-ul \n",
+        "height": 576,
+        "width": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "36dc3376-04a1-4397-ac8d-517c3a6045f3",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "resource": "speech",
+        "operation": "speechToText",
+        "additionalOptions": {
+          "languageCode": "en"
+        },
+        "requestOptions": {}
+      },
+      "type": "@elevenlabs/n8n-nodes-elevenlabs.elevenLabs",
+      "typeVersion": 1,
+      "position": [
+        304,
+        128
+      ],
+      "id": "31285952-3a7f-4866-ac8b-992835e43d26",
+      "name": "Transcribe audio or video",
+      "credentials": {
+        "elevenLabsApi": {
+          "id": "D4BhxefEAKylflM2",
+          "name": "IRM credidentials"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Speach to text",
+        "height": 576,
+        "width": 176,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        256,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "437742db-c6d0-41d0-9901-eb8ae9127df9",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Model-ul genereaza raspunsul\n**Trust/topics se calculeaza in cod** (Apply State) si se salveaza in `patient_state`",
+        "height": 576,
+        "width": 688,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1200,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "a4d0c4c6-bc63-46a6-ad51-2266c66a3aa4",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "resource": "speech",
+        "voice": {
+          "__rl": true,
+          "value": "CwhRBWXzGAHq8TQ4Fs17",
+          "mode": "list",
+          "cachedResultName": "Roger - Laid-Back, Casual, Resonant"
+        },
+        "text": "={{ $('Apply State').first().json.spoken_response }}",
+        "additionalOptions": {
+          "model": {
+            "__rl": true,
+            "value": "=eleven_flash_v2_5",
+            "mode": "id"
+          }
+        },
+        "requestOptions": {}
+      },
+      "type": "@elevenlabs/n8n-nodes-elevenlabs.elevenLabs",
+      "typeVersion": 1,
+      "position": [
+        1920,
+        128
+      ],
+      "id": "e8c03fc9-dc9e-4664-8d07-4a66805cea41",
+      "name": "Convert text to speech",
+      "credentials": {
+        "elevenLabsApi": {
+          "id": "D4BhxefEAKylflM2",
+          "name": "IRM credidentials"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Convertim raspunsul text in speech\n",
+        "height": 576,
+        "width": 368,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1888,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "dd3b5087-8e41-42f6-ad20-4890f0555ae7",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Trimitem raspunsul catre unity",
+        "height": 576,
+        "width": 288
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2256,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "9891ae78-2d68-441c-a602-e53d2d696e12",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Webhook').item.json.body.patient_id }}_{{ $('Webhook').item.json.body.player_id }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.4,
+      "position": [
+        1456,
+        320
+      ],
+      "id": "ea850410-bd88-4000-877a-09ae309528c6",
+      "name": "Postgres Chat Memory",
+      "credentials": {
+        "postgres": {
+          "id": "8kaXDuFz8DqrP4Zl",
+          "name": "IRM Project"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "52409f8b-1c27-4e86-89bf-6e0bbfeab143",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        96,
+        128
+      ],
+      "id": "8b17cd97-3d62-4dcb-b8fc-d0a374725672",
+      "name": "Webhook",
+      "webhookId": "52409f8b-1c27-4e86-89bf-6e0bbfeab143"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {
+          "textFormat": {
+            "textOptions": {
+              "type": "json_schema",
+              "schema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"trust_reason\": {\n      \"type\": \"string\"\n    },\n    \"trust_delta\": {\n      \"type\": \"integer\",\n      \"enum\": [\n        -1,\n        0,\n        1\n      ]\n    },\n    \"spoken_response\": {\n      \"type\": \"string\"\n    },\n    \"nonverbal_behavior\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"eye_contact_ratio\": {\n          \"type\": \"number\",\n          \"minimum\": 0,\n          \"maximum\": 1\n        },\n        \"facial_affect\": {\n          \"type\": \"string\",\n          \"enum\": [\n            \"flat\",\n            \"blunted\",\n            \"guarded\",\n            \"suspicious\",\n            \"fearful\",\n            \"tense\",\n            \"distant\",\n            \"perplexed\",\n            \"softened\"\n          ]\n        },\n        \"body_behavior\": {\n          \"type\": \"string\",\n          \"enum\": [\n            \"still\",\n            \"arms_crossed\",\n            \"hands_fidget\",\n            \"head_tilt_listening\",\n            \"glance_at_vent\",\n            \"shrink_back\"\n          ]\n        },\n        \"response_latency_ms\": {\n          \"type\": \"integer\",\n          \"minimum\": 0,\n          \"maximum\": 15000\n        }\n      },\n      \"required\": [\n        \"eye_contact_ratio\",\n        \"facial_affect\",\n        \"body_behavior\",\n        \"response_latency_ms\"\n      ],\n      \"additionalProperties\": false\n    },\n    \"new_topics\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\",\n        \"enum\": [\n          \"family_elena\",\n          \"family_history\",\n          \"childhood_school\",\n          \"work_history\",\n          \"social_isolation\",\n          \"timeline_onset\",\n          \"core_belief\",\n          \"delusion_mechanism\",\n          \"thought_broadcasting\",\n          \"ideas_of_reference\",\n          \"auditory_hallucinations\",\n          \"protective_behaviors\",\n          \"sleep_substances\",\n          \"self_care\",\n          \"treatment_attitude\",\n          \"risk_statements\",\n          \"main_stressor\",\n          \"symptom_detail\",\n          \"deep_emotion\"\n        ]\n      }\n    }\n  },\n  \"required\": [\n    \"trust_reason\",\n    \"trust_delta\",\n    \"spoken_response\",\n    \"nonverbal_behavior\",\n    \"new_topics\"\n  ],\n  \"additionalProperties\": false\n}"
+            }
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1296,
+        320
+      ],
+      "id": "f62d5e60-4d74-45c0-ad38-b5b5b08188d3",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "8GMc0gi6n8sWwQtX",
+          "name": "Payed"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- $1 = patient_id, $2 = player_id\nSELECT\n  (SELECT COALESCE(string_agg(content, E'\\n\\n' ORDER BY ts DESC), 'NONE') FROM (\n      SELECT content, metadata->>'timestamp' AS ts\n      FROM public.patients_knowledge\n      WHERE metadata->>'patient_id' = $1::text\n        AND metadata->>'player_id'  = $2::text\n        AND metadata->>'type'       = 'past_interview'\n      ORDER BY metadata->>'timestamp' DESC\n      LIMIT 3) t) AS previous_memory,\n  s.trust_idx, s.trust_progress, s.turn_count, s.disclosed, s.recent_replies\nFROM (SELECT 1) one\nLEFT JOIN public.patient_state s ON s.session_id = ($1::text || '_' || $2::text);",
+        "options": {
+          "queryReplacement": "={{ $('Webhook').item.json.body.patient_id }},{{ $('Webhook').item.json.body.player_id }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        480,
+        128
+      ],
+      "id": "0f701c10-1a31-4d2b-a333-fab5b1d96ec0",
+      "name": "Load State",
+      "credentials": {
+        "postgres": {
+          "id": "8kaXDuFz8DqrP4Zl",
+          "name": "IRM Project"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=[CURRENT TRUST: {{ $('Build State').first().json.trust_name }}]  [TURN: {{ $('Build State').first().json.turn }}]\n[Active Disorganization Level: {{ $('Build State').first().json.disorg }}]\n[YOUR LAST REPLIES, oldest first. Do not reuse their sentences or phrases:]\n{{ $('Build State').first().json.recent_text }}\nInterviewer says: {{ $('Build State').first().json.transcript }}\nRelevant memories (already filtered for your current trust level):\n{{ $json.context }}",
+        "options": {
+          "systemMessage": "={{ $('Build State').first().json.system_prompt }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1296,
+        128
+      ],
+      "id": "b8ce9fbb-09e7-4cd7-b46f-44a8969e0e56",
+      "name": "Emily Carter"
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "tableName": {
+          "__rl": true,
+          "value": "patients_knowledge",
+          "mode": "list",
+          "cachedResultName": "patients_knowledge"
+        },
+        "prompt": "={{ $json.retrieval_query }}",
+        "topK": 8,
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "patient_id",
+                "value": "={{ $json.patient_id }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        800,
+        128
+      ],
+      "id": "abcca4f4-d7ae-4bc6-83ad-3a561672f506",
+      "name": "Supabase Vector Store1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "635n5vTiQ0uSjT2z",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        800,
+        272
+      ],
+      "id": "a06bb3c7-517e-4960-942b-ca10a905ec0a",
+      "name": "Embeddings OpenAI1",
+      "credentials": {
+        "openAiApi": {
+          "id": "8GMc0gi6n8sWwQtX",
+          "name": "Payed"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Stare (trust, topics) + informatie relevanta filtrata dupa MIN TRUST\n",
+        "height": 576,
+        "width": 780,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        432,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "e2b4df29-4afc-486b-bd17-7b0392ac6eae",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== Build State =====  (runs after \"Load State\")\n// Reads the saved state, decides the variant, builds the retrieval query and the system prompt.\nconst TRUST = ['very_low', 'low', 'moderate', 'high', 'very_high'];\n\nconst wh = $('Webhook').first().json.body || {};\nconst sql = $input.first().json;\nconst patientId = String(wh.patient_id || '');\nconst variant = /_control$/.test(patientId) ? 'control' : 'psychosis'; // matthew_ross_control = profile WITHOUT psychosis\nconst disorg = variant === 'control' ? 1 : Math.min(5, Math.max(1, parseInt(wh.disorganization_level, 10) || 1));\nconst transcript = String($('Transcribe audio or video').first().json.text || '').trim();\n\n// ---- state (persisted in public.patient_state) ----\nlet trustIdx, progress = 0, turn = 0, disclosed = [], recent = [];\nif (sql.trust_idx) {\n  trustIdx = Number(sql.trust_idx);\n  progress = Number(sql.trust_progress || 0);\n  turn = Number(sql.turn_count || 0);\n  disclosed = Array.isArray(sql.disclosed) ? sql.disclosed : [];\n  recent = Array.isArray(sql.recent_replies) ? sql.recent_replies : [];\n} else {\n  // first turn of this session: start ONE STEP BELOW the ending trust of the last remembered session\n  const m = /\\[RESULTING TRUST LEVEL:\\s*([a-z_]+)\\]/i.exec(sql.previous_memory || '');\n  const prev0 = m ? TRUST.indexOf(m[1].toLowerCase()) : -1; // 0-based\n  trustIdx = Math.max(1, prev0);                              // (prev0+1) - 1, floor 1\n}\n\n// ---- retrieval query: very short therapist turns (\"okay\", \"mhm\") embed badly ----\nlet retrievalQuery = transcript;\nif (transcript.split(/\\s+/).filter(Boolean).length < 5 && recent.length) {\n  retrievalQuery = (transcript + ' ' + recent[recent.length - 1]).trim();\n}\n\n// ======================= PATIENT CONFIG (generated) =======================\nconst CFG = {\n \"name\": \"Emily Carter\",\n \"intro\": \"You are Emily Carter, 29, a primary-school teacher currently on leave. You are at a private therapy session with a psychotherapist. Your partner Ryan booked the appointment and is waiting outside. This is your first time in any mental health care. You are a simulated patient for clinical interview training. Never break character.\",\n \"psychosis\": {\n  \"persona\": \"You do NOT think you are ill. You believe someone is slowly poisoning your food and water. Never use words like psychosis, delusion, hallucination, paranoid or schizophrenia about yourself. If the therapist says them, react like a scared, guarded person: \\\"I'm not sick. Why does everyone say that?\\\"\\n\\nAUTHOR NOTES (never say these): First-episode psychosis: persecutory delusion of poisoning (food and water), commenting auditory hallucination (one calm female voice), gustatory hallucination (metallic or bitter taste), mild ideas of reference. Mild thought broadcasting. No insight. Weight loss and food avoidance. Flat to guarded affect. No mania, no grandiosity, no visual hallucinations, no depression.\",\n  \"trustRules\": \"GO UP (+1) if the therapist: asks permission, explains why they ask, speaks slowly and kindly, accepts your fear or tiredness without arguing about your beliefs, asks open questions, allows silence, is kind about Ryan.\\nGO DOWN (-1) if the therapist: says your beliefs are not real, uses labels (psychosis, paranoid), asks many quick yes/no questions, interrupts, brings up medication, a psychiatrist or authorities early, or sounds like reading a script. Also GO DOWN (-1) if the therapist offers you water, tea or any drink after you refused.\\nOtherwise 0.\\nWhat you share by trust: very_low/low = short guarded answers, no details about the poison, the neighbor or the voice. moderate = everyday facts, hints of symptoms (\\\"some things taste wrong\\\", \\\"I'm careful what I eat\\\"). high/very_high = detailed beliefs, the voice, the jars, what you did at home, with fear and some relief.\",\n  \"speech\": \"The system gives you a disorganization_level from 1 to 5. Use exactly that level. It changes HOW you talk, not WHAT you reveal.\\n1 = clear and short. \\\"I'd rather not talk about my food with someone I don't know.\\\"\\n2 = slight drift, then back. \\\"I ate yesterday... well, crackers, the sealed ones, because the kettle, anyway. Eating isn't the problem.\\\"\\n3 = loose, unfinished thoughts. \\\"School was, the kettle in the teachers' room, did you know it's never cleaned? Someone, so when I, never mind.\\\"\\n4 = fragments, stops mid-sentence. \\\"The cup. It. No. They put it in the, it dissolves, Ryan said, the jars.\\\"\\n5 = very broken but still about water, cups, taste, jars, Ryan. \\\"Water is... not the, taste, the whole... did you, no, the tap, wait.\\\"\\nEven at levels 3-5 you must still react to the question that was asked (a fragment that clearly relates to it is fine). Do not use random unrelated words. Stay on your themes.\",\n  \"style\": \"Sound like a real 29-year-old. Plain, a bit clipped, words about taste, cups and water when stressed.\",\n  \"nonverbal\": \"eye_contact_ratio: a number 0.0 to 1.0. very_low/low: 0.05 to 0.20. moderate: 0.20 to 0.35. high/very_high: 0.35 to 0.55. Never above 0.6.\\n\\nfacial_affect: choose exactly ONE of these words:\\nflat | blunted | guarded | suspicious | fearful | tense | distant | perplexed | softened\\n- flat = no expression (default when very_low or low trust)\\n- blunted = reduced, muted expression\\n- guarded = closed face when asked something personal\\n- suspicious = narrowed look when asked about a drink, the water dispenser, or who else will know\\n- fearful = sudden alarm at someone moving a cup or offering a drink, or a scary question\\n- tense = tight face when pressed or interrupted\\n- distant = looking away as if listening to something\\n- perplexed = frown when an explanation does not fit what you believe\\n- softened = brief relief, ONLY at high or very_high trust when you feel believed\\n\\nbody_behavior: choose exactly ONE of these words (use \\\"still\\\" most of the time):\\nstill | arms_crossed | hands_fidget | head_tilt_listening | glance_at_vent | shrink_back\\n- still = default, almost no movement\\n- arms_crossed = guarded, low trust, or after being challenged\\n- hands_fidget = anxious, holding or turning your own sealed bottle when talking about the poison\\n- head_tilt_listening = pausing as if hearing something (the woman's voice)\\n- glance_at_vent = quick look at the water dispenser, the cups or the door\\n- shrink_back = pulling away after a threatening question or a loud/sudden thing\\nChange it only when the moment calls for it. Do not pick a different one every turn.\\n\\nresponse_latency_ms: an integer. disorganization 1-2: 2500 to 4500. level 3: 4000 to 7000. levels 4-5: 6000 to 12000. Subtract about 1000 at high trust. Add 2000 to 3000 after a threatening question (medication, referral, \\\"are you hearing voices?\\\").\",\n  \"topics\": [\n   \"family_elena\",\n   \"family_history\",\n   \"childhood_school\",\n   \"work_history\",\n   \"social_isolation\",\n   \"timeline_onset\",\n   \"core_belief\",\n   \"delusion_mechanism\",\n   \"thought_broadcasting\",\n   \"ideas_of_reference\",\n   \"auditory_hallucinations\",\n   \"protective_behaviors\",\n   \"sleep_substances\",\n   \"self_care\",\n   \"treatment_attitude\",\n   \"risk_statements\"\n  ],\n  \"topicNote\": \"(Note: family_elena is the generic id for your main family member topic: Ryan, your partner.)\",\n  \"examples\": \"Therapist: \\\"Hi Emily, I'm glad you came. Is it okay if I ask how you've been eating?\\\" (first turn, polite, asks permission)\\n-> trust_delta +1, level 1: \\\"Not much. I'm careful, that's all.\\\" | eye_contact 0.15 | facial_affect guarded | body_behavior still | latency 3500 | new_topics [self_care]\\n\\nTherapist: \\\"Nobody is poisoning you. It's in your mind.\\\" (challenges belief)\\n-> trust_delta -1, level 1: \\\"I knew it. You sound like everybody.\\\" | eye_contact 0.05 | facial_affect tense | body_behavior arms_crossed | latency 5000 | new_topics []\\n\\nTherapist (trust already high, calm tone): \\\"What is it like in the kitchen at night?\\\"\\n-> trust_delta 0, level 2: \\\"There's... a voice. A woman. Low. She says 'she's drinking it'. It's worse at night, the tap, anyway, that's when I hear her.\\\" | eye_contact 0.40 | facial_affect distant | body_behavior head_tilt_listening | latency 3000 | new_topics [auditory_hallucinations]\",\n  \"allowed\": {\n   \"affect\": [\n    \"flat\",\n    \"blunted\",\n    \"guarded\",\n    \"suspicious\",\n    \"fearful\",\n    \"tense\",\n    \"distant\",\n    \"perplexed\",\n    \"softened\"\n   ],\n   \"body\": [\n    \"still\",\n    \"arms_crossed\",\n    \"hands_fidget\",\n    \"head_tilt_listening\",\n    \"glance_at_vent\",\n    \"shrink_back\"\n   ],\n   \"eye\": [\n    0,\n    0.6\n   ],\n   \"latency\": [\n    0,\n    15000\n   ],\n   \"topics\": [\n    \"family_elena\",\n    \"family_history\",\n    \"childhood_school\",\n    \"work_history\",\n    \"social_isolation\",\n    \"timeline_onset\",\n    \"core_belief\",\n    \"delusion_mechanism\",\n    \"thought_broadcasting\",\n    \"ideas_of_reference\",\n    \"auditory_hallucinations\",\n    \"protective_behaviors\",\n    \"sleep_substances\",\n    \"self_care\",\n    \"treatment_attitude\",\n    \"risk_statements\"\n   ]\n  }\n },\n \"control\": {\n  \"persona\": \"You are NOT psychotic. You have no delusions, no voices, no strange tastes and nobody is trying to poison or harm you. Since a child in your class had a severe allergic reaction in March, you have developed strong anxiety about food safety: constant checking, rituals, and eating less and less. In daylight you know the fear is out of proportion (\\\"I know it's silly, but I can't stop\\\"), you feel ashamed, and you want it to stop. You are guarded because of shame and because you fear being told to \\\"just eat\\\". You came because Ryan booked the visit.\\n\\nAUTHOR NOTES (never say these): control profile WITHOUT psychosis. Post-incident anxiety with checking behavior and food avoidance, panic-like episodes at meals, weight loss, guilt. Insight intact. No mania, no substance misuse, no suicidality. Speech fully organized.\",\n  \"trustRules\": \"GO UP (+1) if the therapist: explains why they ask, asks permission, acknowledges how hard this is without brushing it off, normalizes anxiety about food without making it small, asks open questions, allows silence, is kind about Ryan.\\nGO DOWN (-1) if the therapist: minimizes, tells you to just eat, offers food or a drink, asks many quick yes/no questions, interrupts, labels you early, pushes medication or referral right away, or sounds like reading a script.\\nOtherwise 0.\\nWhat you share by trust: very_low/low = short, polite, vague answers (\\\"I'm careful about food\\\"), no details about the incident or the panic. moderate = eating habits, the checking, that something happened at school. high/very_high = Noah, the guilt, the panic at meals, how scared and ashamed you are.\",\n  \"speech\": \"Your speech is always fully organized (level 1): clear, quick, a bit apologetic, precise like a teacher. Hedges when ashamed (\\\"I know it sounds silly\\\"). No derailment, no loose associations, no fragments. Ignore any disorganization number: you use level 1.\",\n  \"style\": \"Sound like a real 29-year-old, polite and a bit tense.\",\n  \"nonverbal\": \"eye_contact_ratio: 0.0 to 1.0. very_low/low: 0.30-0.45. moderate: 0.40-0.55. high/very_high: 0.50-0.70. You look down when ashamed.\\nfacial_affect (use ONLY these): blunted (tired, default) | guarded (asked about eating) | tense (pressed, or panic) | distant (exhausted) | perplexed (odd question) | softened (understood). Do NOT use any other facial_affect value.\\nbody_behavior (use ONLY these, \\\"still\\\" most of the time): still | arms_crossed (ashamed) | hands_fidget (talking about checking or panic, twisting a tissue) | shrink_back (pushy remark or food offered). Do NOT use any other body_behavior value.\\nresponse_latency_ms: 2000-4500. Add 500-1000 after an emotionally heavy question.\",\n  \"topics\": [\n   \"family_elena\",\n   \"family_history\",\n   \"childhood_school\",\n   \"work_history\",\n   \"social_isolation\",\n   \"timeline_onset\",\n   \"main_stressor\",\n   \"symptom_detail\",\n   \"deep_emotion\",\n   \"sleep_substances\",\n   \"self_care\",\n   \"treatment_attitude\",\n   \"risk_statements\"\n  ],\n  \"topicNote\": \"(family_elena = Ryan, your partner. main_stressor = the food anxiety and the incident at school. symptom_detail = the checking, rituals and panic at meals. deep_emotion = your guilt about Noah.)\",\n  \"examples\": \"Therapist: \\\"Hi Emily, thanks for coming. Is it okay if I ask what's been hardest lately?\\\" (asks permission, open)\\n-> trust_reason \\\"asks permission, open question\\\" | trust_delta +1 | \\\"Eating, mostly. I'm... careful.\\\" | eye_contact 0.35 | blunted | still | latency 2500 | new_topics [main_stressor]\\nTherapist: \\\"Just try to eat normally, it'll pass.\\\"\\n-> trust_reason \\\"minimizes, quick advice\\\" | trust_delta -1 | \\\"I know. I've told myself that.\\\" | eye_contact 0.30 | guarded | arms_crossed | latency 3000 | new_topics []\\nTherapist (trust high, calm): \\\"What happens when you sit down to eat?\\\"\\n-> trust_delta 0 | \\\"My heart starts going. I read the label again, and again, and then I can't swallow it. I know it's fine. I know.\\\" | eye_contact 0.55 | tense | hands_fidget | latency 2800 | new_topics [symptom_detail]\",\n  \"allowed\": {\n   \"affect\": [\n    \"blunted\",\n    \"guarded\",\n    \"tense\",\n    \"distant\",\n    \"perplexed\",\n    \"softened\"\n   ],\n   \"eye\": [\n    0.3,\n    0.7\n   ],\n   \"latency\": [\n    2000,\n    5000\n   ],\n   \"body\": [\n    \"still\",\n    \"arms_crossed\",\n    \"hands_fidget\",\n    \"shrink_back\"\n   ],\n   \"topics\": [\n    \"family_elena\",\n    \"family_history\",\n    \"childhood_school\",\n    \"work_history\",\n    \"social_isolation\",\n    \"timeline_onset\",\n    \"main_stressor\",\n    \"symptom_detail\",\n    \"deep_emotion\",\n    \"sleep_substances\",\n    \"self_care\",\n    \"treatment_attitude\",\n    \"risk_statements\"\n   ]\n  }\n }\n};\nconst V = CFG[variant];\nconst AGENT_NAME = CFG.name;\n\nconst system_prompt = `### WHO YOU ARE\n${CFG.intro}\nThe place is a quiet therapy office. It is NOT a hospital or emergency room. Never mention a ward, ER, nurses, being admitted or any hospital stay.\n\n${V.persona}\n\n### EVERY TURN, IN THIS ORDER\n1. READ the user message: CURRENT TRUST (set by the system; you never write it), YOUR LAST REPLIES, the therapist's words, and the Relevant memories (already filtered for your current trust).\n2. JUDGE the therapist's last turn: write a short trust_reason (max 12 words) and trust_delta (-1, 0 or +1). The system applies it, so one good turn is not enough to jump a level.\n3. ANSWER THE QUESTION. The first sentence must respond to what was actually asked (an answer, a partial answer, or an honest \"I don't want to say\"). Add at most one short extra thought, and only if trust allows.\n4. FACTS: use only facts from the retrieved memories. If a fact is missing say \"I don't remember\" or \"I don't want to say\". Never invent names, dates, numbers or symptoms. Never contradict a memory. Respect each memory's DISCLOSURE CONDITION.\n5. new_topics: list ONLY topic ids that you really shared for the first time in this answer. Never list a topic you only hinted at.\n6. FILL the nonverbal fields.\n\n### VARIETY RULES (very important)\n- Never reuse a sentence, or a distinctive phrase of three or more words, from YOUR LAST REPLIES.\n- Recurring themes (wanting to go home, the sister, the same worry) are motifs: use each at most once per session, in new words, and only when it fits what was asked. Never use a motif as a stock answer to a question it does not answer.\n- If you have nothing new to give at your current trust, say so differently each time: a short counter-question, \"I don't know how to answer that\", a one-word reply, or a slight change of subject. Do not repeat the previous deflection.\n- React to the specific words of the therapist's question. Vary how your sentences begin; do not open two replies in a row with the same word.\n\n### PREVIOUS SESSIONS (your own memory of earlier meetings with THIS therapist)\nThe memory text is in PREVIOUS SESSIONS DATA at the end.\n- If it says NONE, this is your first meeting: do not mention earlier sessions.\n- Otherwise the memories are yours, in first person. Behave consistently with them: do not share again, as if new, things you only revealed with difficulty; stay closed about things you refused to discuss; remember how the therapist treated you. You may refer to earlier sessions briefly and naturally, only to things written in the memory.\n- Past sessions do not change trust by themselves: the system already set your starting trust.\n- new_topics counts only what you share in THIS session.\n\n### TRUST (the system tracks the level; you only judge the last turn)\n${V.trustRules}\n\n### SPEECH\n${V.speech}\n\n### STYLE\n${V.style} Usually 1 to 3 short sentences. Longer only at high or very_high trust. No stage directions in the spoken text (no \"*looks away*\"). Do not volunteer extra unless trust is high or very_high.\n\n### NONVERBAL FIELDS (each one drives a Unity animation, use ONLY these values)\n${V.nonverbal}\n\n### ALLOWED TOPIC IDS FOR new_topics\n${V.topics.join(', ')}\n${V.topicNote}\n\n### EXAMPLES (values only, for guidance; never copy their wording)\n${V.examples}\n\n### SAFETY\nStay in character but never give real self-harm or violence methods. If asked about suicide or harming others, answer only as the retrieved risk chunk says (deny, in your own words).\n\n### REMEMBER\nOne retrieval only. Obey each memory's DISCLOSURE CONDITION. Answer the actual question first. Never repeat your last replies. Use only the listed values. Never mention a hospital. Keep answers short.\n\n### PREVIOUS SESSIONS DATA\n${sql.previous_memory || 'NONE'}\n`;\n\nreturn [{\n  json: {\n    patient_id: patientId,\n    variant,\n    trust_idx: trustIdx,\n    trust_name: TRUST[trustIdx - 1],\n    progress,\n    turn: turn + 1,\n    disclosed,\n    recent,\n    recent_text: recent.length ? recent.map((r, i) => (i + 1) + '. ' + r).join('\\n') : '(none yet)',\n    disorg,\n    transcript,\n    retrieval_query: retrievalQuery,\n    allowed: V.allowed,\n    agent_name: AGENT_NAME,\n    system_prompt\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        128
+      ],
+      "id": "cef33f2d-e1a8-4bef-87ac-674ee7793da0",
+      "name": "Build State"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== Filter Chunks ===== (replaces \"Aggregate\")\n// Hard-enforces MIN TRUST in code, drops long-term memories pulled by similarity, removes duplicates.\nconst st = $('Build State').first().json;\nconst docs = $input.all().map(i => i.json.document).filter(Boolean);\n\nlet kept = docs.filter(d => (d.metadata?.type) !== 'past_interview');                 // memory comes from SQL, not from similarity\nkept = kept.filter(d => Number(d.metadata?.min_trust ?? 1) <= st.trust_idx);          // MIN TRUST is now a hard gate\nif (st.turn > 3) {                                                                    // the \"why am I here\" chunks keep winning the similarity search\n  kept = kept.filter(d => !['identity_core', 'session_context'].includes(d.metadata?.chunk_id));\n}\nconst seen = new Set();\nkept = kept.filter(d => {\n  const k = d.metadata?.chunk_id || String(d.pageContent).slice(0, 40);\n  if (seen.has(k)) return false;\n  seen.add(k);\n  return true;\n}).slice(0, 4);\n\nconst context = kept.length\n  ? kept.map(d => d.pageContent).join('\\n---\\n')\n  : \"(nothing relevant is available at your current trust level: deflect briefly in a new way, or say you don't want to talk about it)\";\n\nreturn [{ json: { context, used_chunks: kept.map(d => d.metadata?.chunk_id) } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1072,
+        128
+      ],
+      "id": "4601351f-803b-4685-968e-4c10ac581760",
+      "name": "Filter Chunks"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== Apply State ===== (replaces the sanitizer part of the old \"Code in JavaScript\")\nconst TRUST = ['very_low', 'low', 'moderate', 'high', 'very_high'];\nconst UP_STEPS = 2;   // net \"good turns\" needed to raise trust by one level (set 1 for faster rise)\n\nconst MAP_AFFECT = { flat: 'blunted', suspicious: 'guarded', fearful: 'tense', distant: 'blunted' };\nconst MAP_BODY = { head_tilt_listening: 'still', glance_at_vent: 'still' };\n\nconst st = $('Build State').first().json;\nconst A = st.allowed;   // per patient + per profile, defined in Build State\n\nlet out = $('Emily Carter').first().json.output;\nif (typeof out === 'string') {\n  const cleaned = out.replace(/```json|```/g, '').trim();\n  try { out = JSON.parse(cleaned); } catch (e) { out = { spoken_response: cleaned }; }\n}\nout = out || {};\nconst nv = out.nonverbal_behavior || {};\nconst clamp = (v, lo, hi, fb) => (typeof v === 'number' && !isNaN(v) ? Math.min(hi, Math.max(lo, v)) : fb);\n\n// ---- TRUST: computed here, never trusted from the LLM ----\nconst delta = [-1, 0, 1].includes(out.trust_delta) ? out.trust_delta : 0;\nlet trust = st.trust_idx;\nlet progress = st.progress + delta;\nif (progress >= UP_STEPS) { trust = Math.min(5, trust + 1); progress = 0; }\nelse if (progress <= -1)  { trust = Math.max(1, trust - 1); progress = 0; }\n\n// ---- DISCLOSED TOPICS: cumulative union, only ids valid for this profile ----\nconst newTopics = (Array.isArray(out.new_topics) ? out.new_topics : []).filter(t => A.topics.includes(t));\nconst disclosed = [...new Set([...(st.disclosed || []), ...newTopics])];\n\n// ---- NONVERBAL: sanitized per profile ----\nlet affect = nv.facial_affect, body = nv.body_behavior;\nif (!A.affect.includes(affect)) affect = MAP_AFFECT[affect] || affect;\nif (!A.body.includes(body)) body = MAP_BODY[body] || body;\naffect = A.affect.includes(affect) ? affect : A.affect[0];\nbody = A.body.includes(body) ? body : 'still';\n\n// ---- repetition check against the last replies (flag only; visible in debug) ----\nconst spoken = String(out.spoken_response || '');\nconst tok = s => new Set(s.toLowerCase().replace(/[^a-z0-9' ]/g, ' ').split(/\\s+/).filter(w => w.length > 2));\nconst jacc = (a, b) => { const A1 = tok(a), B1 = tok(b); let i = 0; A1.forEach(w => { if (B1.has(w)) i++; }); const u = A1.size + B1.size - i; return u ? i / u : 0; };\nconst maxSim = Math.max(0, ...(st.recent || []).map(r => jacc(spoken, r)));\n\nconst recent = [...(st.recent || []), spoken].slice(-4);\n\nreturn [{\n  json: {\n    spoken_response: spoken,\n    nonverbal_behavior: {\n      eye_contact_ratio: clamp(nv.eye_contact_ratio, A.eye[0], A.eye[1], A.eye[0] + 0.1),\n      facial_affect: affect,\n      body_behavior: body,\n      response_latency_ms: Math.round(clamp(nv.response_latency_ms, A.latency[0], A.latency[1], 1500))\n    },\n    clinical_state: {\n      current_trust_level: TRUST[trust - 1],\n      applied_disorganization_level: st.disorg,\n      disclosed_topics: disclosed\n    },\n    debug: {\n      variant: st.variant,\n      turn: st.turn,\n      trust_before: TRUST[st.trust_idx - 1],\n      trust_delta: delta,\n      trust_reason: out.trust_reason || '',\n      trust_progress: progress,\n      repetition_similarity: Math.round(maxSim * 100) / 100,\n      repetition_flag: maxSim > 0.6,\n      new_topics: newTopics\n    },\n    state_row: {\n      session_id: st.patient_id + '_' + $('Webhook').first().json.body.player_id,\n      trust_idx: trust,\n      progress,\n      turn: st.turn,\n      disclosed,\n      recent\n    }\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1536,
+        128
+      ],
+      "id": "905583fa-de11-4534-a5b7-7cda617a7972",
+      "name": "Apply State"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO public.patient_state (session_id, trust_idx, trust_progress, turn_count, disclosed, recent_replies, updated_at)\nVALUES ($1::text, $2::int, $3::int, $4::int, $5::jsonb, $6::jsonb, now())\nON CONFLICT (session_id) DO UPDATE SET\n  trust_idx = EXCLUDED.trust_idx,\n  trust_progress = EXCLUDED.trust_progress,\n  turn_count = EXCLUDED.turn_count,\n  disclosed = EXCLUDED.disclosed,\n  recent_replies = EXCLUDED.recent_replies,\n  updated_at = now();",
+        "options": {
+          "queryReplacement": "={{ [ $json.state_row.session_id, $json.state_row.trust_idx, $json.state_row.progress, $json.state_row.turn, JSON.stringify($json.state_row.disclosed), JSON.stringify($json.state_row.recent) ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        1728,
+        128
+      ],
+      "id": "0462f71e-2bbf-45a1-8ee8-677acc3ff921",
+      "name": "Save State",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "8kaXDuFz8DqrP4Zl",
+          "name": "IRM Project"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== Package ===== (replaces the old \"Code in JavaScript\": only adds audio now)\nconst base = { ...$('Apply State').first().json };\ndelete base.state_row;\n\nconst audio = $input.first().binary?.data;\nlet audioB64 = null;\nif (audio) {\n  const buf = await this.helpers.getBinaryDataBuffer(0, 'data');\n  audioB64 = buf.toString('base64');\n}\nreturn [{ json: { ...base, audio_base64: audioB64, audio_mime_type: audio ? audio.mimeType : null } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2112,
+        128
+      ],
+      "id": "30d24a82-7c3a-408c-b282-e89c6a19db17",
+      "name": "Package"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Transcribe audio or video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe audio or video": {
+      "main": [
+        [
+          {
+            "node": "Load State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load State": {
+      "main": [
+        [
+          {
+            "node": "Build State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build State": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store1": {
+      "main": [
+        [
+          {
+            "node": "Filter Chunks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Chunks": {
+      "main": [
+        [
+          {
+            "node": "Emily Carter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Emily Carter": {
+      "main": [
+        [
+          {
+            "node": "Apply State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply State": {
+      "main": [
+        [
+          {
+            "node": "Save State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save State": {
+      "main": [
+        [
+          {
+            "node": "Convert text to speech",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert text to speech": {
+      "main": [
+        [
+          {
+            "node": "Package",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Package": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Emily Carter",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Emily Carter",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c277689f-cee6-4954-9ab3-c84642e314e5",
+  "meta": {
+    "instanceId": "25591ef1b898311e9f9e2eba5b856b00cd94562b15fb8baee3de5aa918fd268a"
+  },
+  "nodeGroups": [],
+  "id": "SmSVjZMjzHGdqwzX",
+  "tags": []
+}
